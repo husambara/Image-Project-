@@ -1,0 +1,31 @@
+source_group,file,split,preliminary_class,clean_reference,provenance
+G01,src/Dark1.png,test,low_light,false,user_supplied_unrecorded
+G02,src/Dark2.png,development,low_light,false,user_supplied_unrecorded
+G03,src/gausian noise blur 3.jpg,development,gaussian_noise_and_blur,false,user_supplied_unrecorded
+G04,src/gausian_noise1.png,development,gaussian_noise,false,user_supplied_unrecorded
+G04,src/salt and paper1.png,development,salt_and_pepper,false,user_supplied_unrecorded
+G05,src/gausian_noise_2.jpg,development,gaussian_noise,false,user_supplied_unrecorded
+G06,src/highGrayScale1.jpg,test,overexposed,false,user_supplied_unrecorded
+G07,src/highGrayScale2.jpg,development,overexposed,false,user_supplied_unrecorded
+G08,src/highGrayScale3.jpg,development,low_contrast,false,user_supplied_unrecorded
+G09,src/l_c2.jpg,development,low_contrast,false,user_supplied_unrecorded
+G10,src/lc_3.jpg,development,low_contrast,false,user_supplied_unrecorded
+G11,src/lowcontrast.jpg,test,low_contrast,false,user_supplied_unrecorded
+G12,src/lowcontrast4.jpg,development,low_contrast,false,user_supplied_unrecorded
+G13,src/motion_blur.jpg,test,motion_blur,false,user_supplied_unrecorded
+G14,src/motion_blur2.jpg,development,motion_blur,false,user_supplied_unrecorded
+G15,src/motion_blur3.jpg,test,motion_blur,false,user_supplied_unrecorded
+G16,src/motionBlur4.jpg,development,motion_blur,false,user_supplied_unrecorded
+G17,src/normal1.jpg,test,clean_reference,true,user_supplied_unrecorded
+G18,src/normal2.jpg,test,clean_reference,true,user_supplied_unrecorded
+G19,src/normal3.jpg,test,clean_reference,true,user_supplied_unrecorded
+G20,src/normal4.jpg,test,clean_reference,true,user_supplied_unrecorded
+G21,src/normal5.jpg,development,clean_reference,true,user_supplied_unrecorded
+G22,src/normal7.jpg,development,clean_reference,true,user_supplied_unrecorded
+G23,src/normal_camera_man.webp,development,clean_reference,true,user_supplied_unrecorded
+G23,src/salt and paper3.jpg,development,salt_and_pepper,false,user_supplied_unrecorded
+G24,src/salt and paper2.jpg,development,salt_and_pepper,false,user_supplied_unrecorded
+G25,src/Uneven_Illumination_Shadow_1.png,test,uneven_illumination,false,user_supplied_unrecorded
+G26,src/Uneven_Illumination_Shadow_2.png,development,uneven_illumination,false,user_supplied_unrecorded
+G27,src/Uneven_Illumination_Shadow_3.png,development,uneven_illumination,false,user_supplied_unrecorded
+G28,src/Uneven_Illumination_Shadow_4.png,development,uneven_illumination,false,user_supplied_unrecorded
