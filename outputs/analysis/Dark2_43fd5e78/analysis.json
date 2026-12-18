@@ -1,0 +1,98 @@
+{
+  "source": "D:\\image project\\image_project\\data\\source_images\\Dark2.png",
+  "mode": "L",
+  "width": 600,
+  "height": 400,
+  "minimum": 0,
+  "maximum": 135,
+  "center": {
+    "row": 200,
+    "column": 300,
+    "value": 10
+  },
+  "window_origin": {
+    "row": 199,
+    "column": 299
+  },
+  "window": [
+    [
+      13,
+      14,
+      13
+    ],
+    [
+      10,
+      10,
+      7
+    ],
+    [
+      5,
+      5,
+      6
+    ]
+  ],
+  "neighbors_4": [
+    {
+      "row": 199,
+      "column": 300,
+      "value": 14
+    },
+    {
+      "row": 200,
+      "column": 299,
+      "value": 10
+    },
+    {
+      "row": 200,
+      "column": 301,
+      "value": 7
+    },
+    {
+      "row": 201,
+      "column": 300,
+      "value": 5
+    }
+  ],
+  "neighbors_8": [
+    {
+      "row": 199,
+      "column": 299,
+      "value": 13
+    },
+    {
+      "row": 199,
+      "column": 300,
+      "value": 14
+    },
+    {
+      "row": 199,
+      "column": 301,
+      "value": 13
+    },
+    {
+      "row": 200,
+      "column": 299,
+      "value": 10
+    },
+    {
+      "row": 200,
+      "column": 301,
+      "value": 7
+    },
+    {
+      "row": 201,
+      "column": 299,
+      "value": 5
+    },
+    {
+      "row": 201,
+      "column": 300,
+      "value": 5
+    },
+    {
+      "row": 201,
+      "column": 301,
+      "value": 6
+    }
+  ]
+}

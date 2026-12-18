@@ -1,0 +1,98 @@
+{
+  "source": "D:\\image project\\image_project\\data\\source_images\\Uneven_Illumination_Shadow_2.png",
+  "mode": "L",
+  "width": 720,
+  "height": 1170,
+  "minimum": 1,
+  "maximum": 254,
+  "center": {
+    "row": 585,
+    "column": 360,
+    "value": 170
+  },
+  "window_origin": {
+    "row": 584,
+    "column": 359
+  },
+  "window": [
+    [
+      210,
+      182,
+      152
+    ],
+    [
+      181,
+      170,
+      186
+    ],
+    [
+      210,
+      216,
+      225
+    ]
+  ],
+  "neighbors_4": [
+    {
+      "row": 584,
+      "column": 360,
+      "value": 182
+    },
+    {
+      "row": 585,
+      "column": 359,
+      "value": 181
+    },
+    {
+      "row": 585,
+      "column": 361,
+      "value": 186
+    },
+    {
+      "row": 586,
+      "column": 360,
+      "value": 216
+    }
+  ],
+  "neighbors_8": [
+    {
+      "row": 584,
+      "column": 359,
+      "value": 210
+    },
+    {
+      "row": 584,
+      "column": 360,
+      "value": 182
+    },
+    {
+      "row": 584,
+      "column": 361,
+      "value": 152
+    },
+    {
+      "row": 585,
+      "column": 359,
+      "value": 181
+    },
+    {
+      "row": 585,
+      "column": 361,
+      "value": 186
+    },
+    {
+      "row": 586,
+      "column": 359,
+      "value": 210
+    },
+    {
+      "row": 586,
+      "column": 360,
+      "value": 216
+    },
+    {
+      "row": 586,
+      "column": 361,
+      "value": 225
+    }
+  ]
+}

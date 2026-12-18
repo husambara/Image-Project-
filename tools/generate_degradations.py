@@ -8,52 +8,25 @@ import json
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageFilter
+from PIL import Image
+
+from tools.algorithms.gaussian_noise import gaussian_noise, GAUSSIAN_SIGMA
+from tools.algorithms.salt_and_pepper import salt_and_pepper, SALT_AND_PEPPER_FRACTION
+from tools.algorithms.uneven_illumination import uneven_illumination, ILLUMINATION_MIN_FACTOR, ILLUMINATION_MAX_FACTOR
+from tools.algorithms.gaussian_blur import gaussian_blur, BLUR_RADIUS
 
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 SOURCE_MANIFEST = ROOT / "data" / "source_manifest.csv"
-OUTPUT_ROOT = ROOT / "data" / "degraded" / "development"
-OUTPUT_MANIFEST = ROOT / "data" / "degradation_manifest.csv"
+OUTPUT_ROOT = ROOT / "outputs" / "degradations" / "development"
+OUTPUT_MANIFEST = ROOT / "outputs" / "degradation_manifest.csv"
 
 BASE_SEED = 20261210
-GAUSSIAN_SIGMA = 20.0
-SALT_AND_PEPPER_FRACTION = 0.05
-ILLUMINATION_MIN_FACTOR = 0.60
-ILLUMINATION_MAX_FACTOR = 1.00
-BLUR_RADIUS = 2.0
 
 
 def stable_seed(source_group: str, degradation: str) -> int:
     key = f"{BASE_SEED}|{source_group}|{degradation}".encode("utf-8")
     return int.from_bytes(hashlib.sha256(key).digest()[:4], "big")
-
-
-def gaussian_noise(image: np.ndarray, seed: int) -> np.ndarray:
-    rng = np.random.default_rng(seed)
-    noise = rng.normal(0.0, GAUSSIAN_SIGMA, image.shape)
-    return np.clip(np.rint(image.astype(np.float32) + noise), 0, 255).astype(np.uint8)
-
-
-def salt_and_pepper(image: np.ndarray, seed: int) -> np.ndarray:
-    rng = np.random.default_rng(seed)
-    output = image.copy()
-    selected = rng.random(image.shape) < SALT_AND_PEPPER_FRACTION
-    salt = rng.random(image.shape) < 0.5
-    output[selected & salt] = 255
-    output[selected & ~salt] = 0
-    return output
-
-
-def uneven_illumination(image: np.ndarray) -> np.ndarray:
-    factors = np.linspace(
-        ILLUMINATION_MIN_FACTOR,
-        ILLUMINATION_MAX_FACTOR,
-        image.shape[1],
-        dtype=np.float32,
-    )
-    output = image.astype(np.float32) * factors[np.newaxis, :]
-    return np.clip(np.rint(output), 0, 255).astype(np.uint8)
 
 
 def make_variants(image: Image.Image, source_group: str) -> list[tuple[str, int, dict, Image.Image]]:
@@ -66,7 +39,7 @@ def make_variants(image: Image.Image, source_group: str) -> list[tuple[str, int,
         "gaussian_noise",
         seed,
         {"sigma": GAUSSIAN_SIGMA},
-        Image.fromarray(gaussian_noise(array, seed), mode="L"),
+        Image.fromarray(gaussian_noise(array, seed)),
     ))
 
     seed = stable_seed(source_group, "salt_and_pepper")
@@ -74,7 +47,7 @@ def make_variants(image: Image.Image, source_group: str) -> list[tuple[str, int,
         "salt_and_pepper",
         seed,
         {"fraction": SALT_AND_PEPPER_FRACTION, "salt_fraction": 0.5},
-        Image.fromarray(salt_and_pepper(array, seed), mode="L"),
+        Image.fromarray(salt_and_pepper(array, seed)),
     ))
 
     variants.append((
@@ -85,14 +58,14 @@ def make_variants(image: Image.Image, source_group: str) -> list[tuple[str, int,
             "min_factor": ILLUMINATION_MIN_FACTOR,
             "max_factor": ILLUMINATION_MAX_FACTOR,
         },
-        Image.fromarray(uneven_illumination(array), mode="L"),
+        Image.fromarray(uneven_illumination(array)),
     ))
 
     variants.append((
         "blur",
         stable_seed(source_group, "blur"),
         {"gaussian_radius_pixels": BLUR_RADIUS},
-        gray.filter(ImageFilter.GaussianBlur(radius=BLUR_RADIUS)),
+        gaussian_blur(gray),
     ))
     return variants
 
@@ -110,12 +83,19 @@ def development_references() -> list[dict[str, str]]:
 
 
 def main() -> None:
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--kind", choices=["all", "gaussian_noise", "salt_and_pepper", "uneven_illumination", "blur"], default="all", help="Degradation to generate (default: all).")
+    args = parser.parse_args()
     references = development_references()
     if not references:
         raise SystemExit("No clean development references were found in data/source_manifest.csv")
 
     OUTPUT_ROOT.mkdir(parents=True, exist_ok=True)
     manifest_rows = []
+    if args.kind != "all" and OUTPUT_MANIFEST.exists():
+        with OUTPUT_MANIFEST.open(newline="", encoding="utf-8") as stream:
+            manifest_rows = [r for r in csv.DictReader(stream) if r["degradation"] != args.kind]
     for row in references:
         source_path = ROOT / row["file"]
         if not source_path.is_file():
@@ -128,6 +108,8 @@ def main() -> None:
             source_output.mkdir(parents=True, exist_ok=True)
 
             for degradation, seed, parameters, result in variants:
+                if args.kind != "all" and degradation != args.kind:
+                    continue
                 output_path = source_output / f"{degradation}.png"
                 result.save(output_path)
                 manifest_rows.append({
@@ -149,7 +131,7 @@ def main() -> None:
         writer.writeheader()
         writer.writerows(manifest_rows)
 
-    print(f"Generated {len(manifest_rows)} variants from {len(references)} clean development references.")
+    print(f"Manifest contains {len(manifest_rows)} variants; processed {len(references)} clean development references ({args.kind}).")
     print(f"Output directory: {OUTPUT_ROOT.relative_to(ROOT).as_posix()}")
     print(f"Settings manifest: {OUTPUT_MANIFEST.relative_to(ROOT).as_posix()}")
 

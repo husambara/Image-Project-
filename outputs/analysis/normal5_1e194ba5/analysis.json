@@ -1,0 +1,98 @@
+{
+  "source": "D:\\image project\\image_project\\data\\source_images\\normal5.jpg",
+  "mode": "L",
+  "width": 1920,
+  "height": 1396,
+  "minimum": 0,
+  "maximum": 255,
+  "center": {
+    "row": 698,
+    "column": 960,
+    "value": 188
+  },
+  "window_origin": {
+    "row": 697,
+    "column": 959
+  },
+  "window": [
+    [
+      184,
+      191,
+      176
+    ],
+    [
+      173,
+      188,
+      173
+    ],
+    [
+      168,
+      177,
+      163
+    ]
+  ],
+  "neighbors_4": [
+    {
+      "row": 697,
+      "column": 960,
+      "value": 191
+    },
+    {
+      "row": 698,
+      "column": 959,
+      "value": 173
+    },
+    {
+      "row": 698,
+      "column": 961,
+      "value": 173
+    },
+    {
+      "row": 699,
+      "column": 960,
+      "value": 177
+    }
+  ],
+  "neighbors_8": [
+    {
+      "row": 697,
+      "column": 959,
+      "value": 184
+    },
+    {
+      "row": 697,
+      "column": 960,
+      "value": 191
+    },
+    {
+      "row": 697,
+      "column": 961,
+      "value": 176
+    },
+    {
+      "row": 698,
+      "column": 959,
+      "value": 173
+    },
+    {
+      "row": 698,
+      "column": 961,
+      "value": 173
+    },
+    {
+      "row": 699,
+      "column": 959,
+      "value": 168
+    },
+    {
+      "row": 699,
+      "column": 960,
+      "value": 177
+    },
+    {
+      "row": 699,
+      "column": 961,
+      "value": 163
+    }
+  ]
+}

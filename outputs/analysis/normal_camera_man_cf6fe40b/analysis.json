@@ -1,0 +1,98 @@
+{
+  "source": "D:\\image project\\image_project\\data\\source_images\\normal_camera_man.webp",
+  "mode": "L",
+  "width": 320,
+  "height": 320,
+  "minimum": 0,
+  "maximum": 255,
+  "center": {
+    "row": 160,
+    "column": 160,
+    "value": 57
+  },
+  "window_origin": {
+    "row": 159,
+    "column": 159
+  },
+  "window": [
+    [
+      137,
+      73,
+      10
+    ],
+    [
+      122,
+      57,
+      6
+    ],
+    [
+      111,
+      50,
+      8
+    ]
+  ],
+  "neighbors_4": [
+    {
+      "row": 159,
+      "column": 160,
+      "value": 73
+    },
+    {
+      "row": 160,
+      "column": 159,
+      "value": 122
+    },
+    {
+      "row": 160,
+      "column": 161,
+      "value": 6
+    },
+    {
+      "row": 161,
+      "column": 160,
+      "value": 50
+    }
+  ],
+  "neighbors_8": [
+    {
+      "row": 159,
+      "column": 159,
+      "value": 137
+    },
+    {
+      "row": 159,
+      "column": 160,
+      "value": 73
+    },
+    {
+      "row": 159,
+      "column": 161,
+      "value": 10
+    },
+    {
+      "row": 160,
+      "column": 159,
+      "value": 122
+    },
+    {
+      "row": 160,
+      "column": 161,
+      "value": 6
+    },
+    {
+      "row": 161,
+      "column": 159,
+      "value": 111
+    },
+    {
+      "row": 161,
+      "column": 160,
+      "value": 50
+    },
+    {
+      "row": 161,
+      "column": 161,
+      "value": 8
+    }
+  ]
+}

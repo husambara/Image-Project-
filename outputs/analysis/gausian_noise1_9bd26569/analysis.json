@@ -1,0 +1,98 @@
+{
+  "source": "D:\\image project\\image_project\\data\\source_images\\gausian_noise1.png",
+  "mode": "L",
+  "width": 256,
+  "height": 256,
+  "minimum": 0,
+  "maximum": 255,
+  "center": {
+    "row": 128,
+    "column": 128,
+    "value": 248
+  },
+  "window_origin": {
+    "row": 127,
+    "column": 127
+  },
+  "window": [
+    [
+      193,
+      187,
+      224
+    ],
+    [
+      187,
+      248,
+      185
+    ],
+    [
+      169,
+      248,
+      216
+    ]
+  ],
+  "neighbors_4": [
+    {
+      "row": 127,
+      "column": 128,
+      "value": 187
+    },
+    {
+      "row": 128,
+      "column": 127,
+      "value": 187
+    },
+    {
+      "row": 128,
+      "column": 129,
+      "value": 185
+    },
+    {
+      "row": 129,
+      "column": 128,
+      "value": 248
+    }
+  ],
+  "neighbors_8": [
+    {
+      "row": 127,
+      "column": 127,
+      "value": 193
+    },
+    {
+      "row": 127,
+      "column": 128,
+      "value": 187
+    },
+    {
+      "row": 127,
+      "column": 129,
+      "value": 224
+    },
+    {
+      "row": 128,
+      "column": 127,
+      "value": 187
+    },
+    {
+      "row": 128,
+      "column": 129,
+      "value": 185
+    },
+    {
+      "row": 129,
+      "column": 127,
+      "value": 169
+    },
+    {
+      "row": 129,
+      "column": 128,
+      "value": 248
+    },
+    {
+      "row": 129,
+      "column": 129,
+      "value": 216
+    }
+  ]
+}

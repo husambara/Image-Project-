@@ -1,0 +1,98 @@
+{
+  "source": "D:\\image project\\image_project\\data\\source_images\\gausian noise blur 3.jpg",
+  "mode": "L",
+  "width": 420,
+  "height": 420,
+  "minimum": 0,
+  "maximum": 255,
+  "center": {
+    "row": 210,
+    "column": 210,
+    "value": 99
+  },
+  "window_origin": {
+    "row": 209,
+    "column": 209
+  },
+  "window": [
+    [
+      76,
+      80,
+      72
+    ],
+    [
+      91,
+      99,
+      93
+    ],
+    [
+      96,
+      100,
+      88
+    ]
+  ],
+  "neighbors_4": [
+    {
+      "row": 209,
+      "column": 210,
+      "value": 80
+    },
+    {
+      "row": 210,
+      "column": 209,
+      "value": 91
+    },
+    {
+      "row": 210,
+      "column": 211,
+      "value": 93
+    },
+    {
+      "row": 211,
+      "column": 210,
+      "value": 100
+    }
+  ],
+  "neighbors_8": [
+    {
+      "row": 209,
+      "column": 209,
+      "value": 76
+    },
+    {
+      "row": 209,
+      "column": 210,
+      "value": 80
+    },
+    {
+      "row": 209,
+      "column": 211,
+      "value": 72
+    },
+    {
+      "row": 210,
+      "column": 209,
+      "value": 91
+    },
+    {
+      "row": 210,
+      "column": 211,
+      "value": 93
+    },
+    {
+      "row": 211,
+      "column": 209,
+      "value": 96
+    },
+    {
+      "row": 211,
+      "column": 210,
+      "value": 100
+    },
+    {
+      "row": 211,
+      "column": 211,
+      "value": 88
+    }
+  ]
+}

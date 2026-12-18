@@ -1,0 +1,98 @@
+{
+  "source": "D:\\image project\\image_project\\data\\source_images\\lc_3.jpg",
+  "mode": "L",
+  "width": 723,
+  "height": 379,
+  "minimum": 2,
+  "maximum": 255,
+  "center": {
+    "row": 189,
+    "column": 361,
+    "value": 150
+  },
+  "window_origin": {
+    "row": 188,
+    "column": 360
+  },
+  "window": [
+    [
+      156,
+      150,
+      169
+    ],
+    [
+      157,
+      150,
+      180
+    ],
+    [
+      157,
+      148,
+      183
+    ]
+  ],
+  "neighbors_4": [
+    {
+      "row": 188,
+      "column": 361,
+      "value": 150
+    },
+    {
+      "row": 189,
+      "column": 360,
+      "value": 157
+    },
+    {
+      "row": 189,
+      "column": 362,
+      "value": 180
+    },
+    {
+      "row": 190,
+      "column": 361,
+      "value": 148
+    }
+  ],
+  "neighbors_8": [
+    {
+      "row": 188,
+      "column": 360,
+      "value": 156
+    },
+    {
+      "row": 188,
+      "column": 361,
+      "value": 150
+    },
+    {
+      "row": 188,
+      "column": 362,
+      "value": 169
+    },
+    {
+      "row": 189,
+      "column": 360,
+      "value": 157
+    },
+    {
+      "row": 189,
+      "column": 362,
+      "value": 180
+    },
+    {
+      "row": 190,
+      "column": 360,
+      "value": 157
+    },
+    {
+      "row": 190,
+      "column": 361,
+      "value": 148
+    },
+    {
+      "row": 190,
+      "column": 362,
+      "value": 183
+    }
+  ]
+}

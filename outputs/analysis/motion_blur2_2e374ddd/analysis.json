@@ -1,0 +1,98 @@
+{
+  "source": "D:\\image project\\image_project\\data\\source_images\\motion_blur2.jpg",
+  "mode": "L",
+  "width": 3000,
+  "height": 2000,
+  "minimum": 0,
+  "maximum": 255,
+  "center": {
+    "row": 1000,
+    "column": 1500,
+    "value": 11
+  },
+  "window_origin": {
+    "row": 999,
+    "column": 1499
+  },
+  "window": [
+    [
+      9,
+      11,
+      17
+    ],
+    [
+      9,
+      11,
+      13
+    ],
+    [
+      7,
+      8,
+      9
+    ]
+  ],
+  "neighbors_4": [
+    {
+      "row": 999,
+      "column": 1500,
+      "value": 11
+    },
+    {
+      "row": 1000,
+      "column": 1499,
+      "value": 9
+    },
+    {
+      "row": 1000,
+      "column": 1501,
+      "value": 13
+    },
+    {
+      "row": 1001,
+      "column": 1500,
+      "value": 8
+    }
+  ],
+  "neighbors_8": [
+    {
+      "row": 999,
+      "column": 1499,
+      "value": 9
+    },
+    {
+      "row": 999,
+      "column": 1500,
+      "value": 11
+    },
+    {
+      "row": 999,
+      "column": 1501,
+      "value": 17
+    },
+    {
+      "row": 1000,
+      "column": 1499,
+      "value": 9
+    },
+    {
+      "row": 1000,
+      "column": 1501,
+      "value": 13
+    },
+    {
+      "row": 1001,
+      "column": 1499,
+      "value": 7
+    },
+    {
+      "row": 1001,
+      "column": 1500,
+      "value": 8
+    },
+    {
+      "row": 1001,
+      "column": 1501,
+      "value": 9
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "source": "D:\\image project\\image_project\\data\\source_images\\lowcontrast4.jpg",
+  "mode": "L",
+  "width": 736,
+  "height": 736,
+  "minimum": 106,
+  "maximum": 237,
+  "center": {
+    "row": 368,
+    "column": 368,
+    "value": 195
+  },
+  "window_origin": {
+    "row": 367,
+    "column": 367
+  },
+  "window": [
+    [
+      192,
+      193,
+      193
+    ],
+    [
+      196,
+      195,
+      195
+    ],
+    [
+      196,
+      192,
+      192
+    ]
+  ],
+  "neighbors_4": [
+    {
+      "row": 367,
+      "column": 368,
+      "value": 193
+    },
+    {
+      "row": 368,
+      "column": 367,
+      "value": 196
+    },
+    {
+      "row": 368,
+      "column": 369,
+      "value": 195
+    },
+    {
+      "row": 369,
+      "column": 368,
+      "value": 192
+    }
+  ],
+  "neighbors_8": [
+    {
+      "row": 367,
+      "column": 367,
+      "value": 192
+    },
+    {
+      "row": 367,
+      "column": 368,
+      "value": 193
+    },
+    {
+      "row": 367,
+      "column": 369,
+      "value": 193
+    },
+    {
+      "row": 368,
+      "column": 367,
+      "value": 196
+    },
+    {
+      "row": 368,
+      "column": 369,
+      "value": 195
+    },
+    {
+      "row": 369,
+      "column": 367,
+      "value": 196
+    },
+    {
+      "row": 369,
+      "column": 368,
+      "value": 192
+    },
+    {
+      "row": 369,
+      "column": 369,
+      "value": 192
+    }
+  ]
+}

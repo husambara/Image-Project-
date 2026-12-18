@@ -1,0 +1,98 @@
+{
+  "source": "D:\\image project\\image_project\\data\\source_images\\salt and paper1.png",
+  "mode": "L",
+  "width": 256,
+  "height": 256,
+  "minimum": 0,
+  "maximum": 255,
+  "center": {
+    "row": 128,
+    "column": 128,
+    "value": 0
+  },
+  "window_origin": {
+    "row": 127,
+    "column": 127
+  },
+  "window": [
+    [
+      176,
+      184,
+      201
+    ],
+    [
+      202,
+      0,
+      194
+    ],
+    [
+      0,
+      200,
+      0
+    ]
+  ],
+  "neighbors_4": [
+    {
+      "row": 127,
+      "column": 128,
+      "value": 184
+    },
+    {
+      "row": 128,
+      "column": 127,
+      "value": 202
+    },
+    {
+      "row": 128,
+      "column": 129,
+      "value": 194
+    },
+    {
+      "row": 129,
+      "column": 128,
+      "value": 200
+    }
+  ],
+  "neighbors_8": [
+    {
+      "row": 127,
+      "column": 127,
+      "value": 176
+    },
+    {
+      "row": 127,
+      "column": 128,
+      "value": 184
+    },
+    {
+      "row": 127,
+      "column": 129,
+      "value": 201
+    },
+    {
+      "row": 128,
+      "column": 127,
+      "value": 202
+    },
+    {
+      "row": 128,
+      "column": 129,
+      "value": 194
+    },
+    {
+      "row": 129,
+      "column": 127,
+      "value": 0
+    },
+    {
+      "row": 129,
+      "column": 128,
+      "value": 200
+    },
+    {
+      "row": 129,
+      "column": 129,
+      "value": 0
+    }
+  ]
+}
