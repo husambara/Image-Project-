@@ -1,0 +1,20 @@
+test_center_and_boundaries (tools.verify_image_analysis.ImageAnalysisChecks.test_center_and_boundaries) ... ok
+test_constant_and_single_pixel (tools.verify_image_analysis.ImageAnalysisChecks.test_constant_and_single_pixel) ... ok
+test_histogram_and_range (tools.verify_image_analysis.ImageAnalysisChecks.test_histogram_and_range) ... ok
+test_convolution_flip (tools.verify_algorithms.AlgorithmTests.test_convolution_flip) ... ok
+test_degradation_reproducible (tools.verify_algorithms.AlgorithmTests.test_degradation_reproducible) ... ok
+test_frequency (tools.verify_algorithms.AlgorithmTests.test_frequency) ... ok
+test_gamma (tools.verify_algorithms.AlgorithmTests.test_gamma) ... ok
+test_histogram_equalization (tools.verify_algorithms.AlgorithmTests.test_histogram_equalization) ... ok
+test_intensity_adjacency (tools.verify_algorithms.AlgorithmTests.test_intensity_adjacency) ... ok
+test_kernel (tools.verify_algorithms.AlgorithmTests.test_kernel) ... ok
+test_mean_hand (tools.verify_algorithms.AlgorithmTests.test_mean_hand) ... ok
+test_median_impulse (tools.verify_algorithms.AlgorithmTests.test_median_impulse) ... ok
+test_opencv_reference (tools.verify_algorithms.AlgorithmTests.test_opencv_reference) ... ok
+test_pipeline (tools.verify_algorithms.AlgorithmTests.test_pipeline) ... ok
+test_stretch (tools.verify_algorithms.AlgorithmTests.test_stretch) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.050s
+
+OK

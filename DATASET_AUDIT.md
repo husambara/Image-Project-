@@ -135,3 +135,10 @@ data/degraded/development/
 ```bash
 python generate_degradations.py
 ```
+
+
+## Continuation status and corrected paths
+
+The source files are now under `data/source_images/` as in the repository snapshot. Run the prior generation/analysis scripts from the project root using `python -m tools.generate_degradations`, `python -m tools.analyze_images`, and `python -m tools.transform_intensities`. The full-size generation manifest is `outputs/degradation_manifest.csv`; generated pictures are in `outputs/degradations/development/`.
+
+The continuation verified all 30 source image blobs and preserved their split. The original 28-group count and 18/10 distinct split remain unchanged; the requirement of 30 distinct original sources and source provenance is NOT yet fulfilled. The source classification in `data/domain_audit.csv` is visual only; it does not establish authentic acquisition or origins. The controlled experiment runner works on 512-pixel-max reference pairs and separately documents those in `outputs/experiments/development_pairs.csv` and `test_pairs.csv`.

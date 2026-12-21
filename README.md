@@ -1,4 +1,18 @@
-# image_project
+# Robust Image Enhancement and Restoration System
+
+Digital Image Processing | An-Najah National University
+
+Classical grayscale enhancement with independent NumPy algorithms, OpenCV numerical references, FFT ideal filters, controlled experiments, a frozen pipeline, a Tkinter interface, and reproducible CLI output. No trained enhancement model is used.
+
+## Current submission status
+
+**Implemented project; dataset and submission review remain.** Original teammate baseline: [ec95e9b](https://github.com/husambara/Image-Project-/commit/ec95e9b79deddee28e5ba82db1b749dc1798fb5d).
+- All processing algorithms, test scripts, CLI, GUI implementation, experiments, and draft technical report are included.
+- The existing dataset has 30 files but 28 distinct source groups (18 development, 10 test), according to the original audit. Two distinct new source scenes and source provenance are still required. Clean document references are especially useful. No source provenance or student contribution has been invented. Supplied sources include documents, dim scenes, and several general scenes; classification is provisional.
+- Existing held-out groups remain unchanged. Four clean test references generate five controlled variants per reference. Six supplied unreferenced test cases have qualitative results, not invented PSNR/SSIM.
+- The B sequence was frozen from development before testing. Its mean held-out scores are worse than the degraded baseline overall; it helps some noisy and dim cases but does not restore lost/clipped details. Do not treat visual improvement as guaranteed. Individual methods remain available for appropriate degradations.
+- Tkinter code imports and processing/save routines have been exercised through the shared CLI. A live window requires a desktop; test the GUI on Windows before submission.
+- Draft report and contribution statement must be reviewed by both students. AI assistance must be disclosed.
 
 ## تشغيل تحليل الصور
 
@@ -8,3 +22,58 @@
 python -m pip install -r requirements.txt
 python -m tools.analyze_images
 ```
+
+## Install (Windows PowerShell)
+
+Clone the repository (or open its existing local copy), open the root folder in VS Code, then:
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python -m unittest tools.verify_image_analysis tools.verify_algorithms -v
+python app.py
+```
+
+If PowerShell blocks activation, use Command Prompt with `.venv\Scripts\activate.bat`, or run `.venv\Scripts\python.exe` directly. Tkinter is included in the standard Windows Python installer. The GUI uses Pillow/Tkinter, so headless OpenCV is sufficient.
+
+## Run from command line
+
+```powershell
+python -m tools.pipeline data/source_images/Dark2.png --method gamma --gamma 0.5 --output outputs/my_gamma
+python -m tools.pipeline data/source_images/Dark2.png --method mean --size 3 --output outputs/my_mean
+python -m tools.pipeline data/source_images/Dark2.png --method highpass --cutoff 0.10 --output outputs/my_highpass
+python -m tools.pipeline data/source_images/Dark2.png --method pipeline --output outputs/my_pipeline
+```
+
+Methods: gamma, contrast, equalize, mean, median, gaussian, lowpass, highpass, pipeline. Change kernel with --size, Gaussian sigma with --sigma, and cutoff ratio with --cutoff. Saved high-pass display is signed around gray 128; raw response is saved as .npy, as are spectra and masks. Saved low-pass raw arrays retain ringing and out-of-range values. The GUI lets the user save all intermediates and settings.
+
+## Reproduce experiments
+
+```powershell
+python -m tools.generate_degradations
+python -m tools.analyze_images
+python -m tools.transform_intensities
+python -m tools.run_experiments --phase development
+python -m tools.run_experiments --phase evaluation
+python -m tools.build_report
+```
+
+The controlled experiment unit is a distinct source group. Resize the clean reference proportionally to max 512 pixels BEFORE generating experimental variants. Full-size original image files are unchanged. Metrics use the matched working-resolution reference and data_range=255. Runtime is median of three processing calls, excluding file I/O and plots. FFT cutoff ratio is relative to the smaller image dimension. Before/after histograms and spectra use common scales. Follow the fixed held-out split; avoid selecting settings from these results. The configuration stores the manifest hash and evaluation stores its configuration hash.
+
+The original generator produces four degradation types on full-size development references. The experiment runner creates reproducible matched working-resolution reference pairs; it also adds controlled low contrast specifically to support experiment 1, without counting any derived images as extra sources.
+
+## Files
+
+- tools/algorithms/: independent enhancement and analysis functions
+- tools/pipeline.py: shared processing and output saving, CLI
+- app.py: GUI
+- tools/run_experiments.py: experiment and evaluation runner
+- tools/verify_algorithms.py and tools/verify_image_analysis.py: unit tests
+- data/source_manifest.csv: fixed source group split and clean-reference flags
+- data/domain_audit.csv: visual domain classification (not provenance)
+- outputs/experiments/: raw result CSVs, pair manifests, plots, config, spectra, and examples
+- report/Technical_Report.pdf: eight-page draft made from actual experiment outputs
+- EXPERIMENT_LOG.md: procedure, results, limitations, and review checklist
+- CONTRIBUTION_STATEMENT.md: student-completed contribution and AI disclosure
+Original teammate work is preserved in the Git commit history. Experiments and generated intermediate files can be reproduced locally using the commands above.
