@@ -29,7 +29,8 @@ Run from root using the README. Actual numerical tables and output settings are 
 ## Remaining before final submission
 
 - [x] Added two distinct document sources to development, G29/G30; recorded source URLs/licenses.
-- [ ] Record the actual sources/permissions of the original 30 files and verify source grouping.
+- [x] Investigate all 30 originally supplied files using reverse-image/web search; record evidence and uncertainty in DATASET_AUDIT.md.
+- [ ] Confirm acquisition and reuse permissions of the original files, including the 9 unresolved and 2 unconfirmed candidates.
 - [ ] Confirm dataset audit and contribution statement. Do not use existing test outcomes for further tuning. The expanded development comparison kept the original frozen order/settings; the repeated fixed test is not a new blind evaluation.
 - [ ] Run GUI on target desktop, test opening an unseen image, changing parameters, saving outputs and displaying spectra.
 - [x] Record student names, university IDs, assigned contributions, and AI assistance in CONTRIBUTION_STATEMENT.md and the report.
@@ -41,3 +42,7 @@ Run from root using the README. Actual numerical tables and output settings are 
 Added G29, a clean historical document scan (source-binarized), and G30, a real handwritten-text photograph without a clean reference. Source URLs and licenses are detailed in DATASET_AUDIT.md. Original 30 files and all test groups retained unchanged. The expanded development set has 20 distinct groups and four clean references (20 controlled pairs); G30 participates in the unreferenced intensity analysis. No experimental parameters were adjusted using test scores. The earlier run is retained in Git history; the repeated evaluation on the same test set is a reproducibility check, not a newly blinded test.
 
 Validation: 15 unit tests passed; 92 matched reference comparisons passed. Development order B (mean SSIM 0.60655; mean PSNR 13.73318 dB) tied C and remained selected; baseline SSIM 0.68301 exceeds both. Original B stages and held-out paired scores are unchanged (apart from timings). Full-size generation now produces 16 variants (four clean development references x four types). The report is updated to nine pages and includes both new sources.
+
+### Source provenance investigation — 21 December 2026
+
+Reverse-image searches and supporting web searches were conducted for all 30 original image files. The per-file evidence and links are in DATASET_AUDIT.md: 17 matching online appearances, 2 identifiable underlying test images, 2 candidates and 9 unresolved files. The two new licensed document sources remain documented separately. No image, manifest, split, pipeline, numerical result or report was modified. Actual acquisition and redistribution rights still need student confirmation.
