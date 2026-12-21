@@ -24,7 +24,7 @@
 
 ## Reproducibility
 
-Run from root using the README. Actual numerical tables and output settings are in outputs/experiments; report regenerates from these files. Scores describe the supplied subset; they are not population estimates. Runtime depends on hardware. No forged source URLs or marks are asserted.
+Run from root using the README. Actual numerical tables and output settings are in outputs/experiments; report regenerates from these files. For the GitHub merge, the manifest hash was normalized to ignore an extra trailing blank line in the downloaded copy and Windows checkout line endings. No manifest rows, split, frozen stages, numerical scores or images were changed. The recorded configuration hash was updated for the normalized manifest hash only. Per-image pairs and raw spectra are reproduced from the scripts. Scores describe the supplied subset; they are not population estimates. Runtime depends on hardware. No forged source URLs or marks are asserted.
 
 ## Remaining before final submission
 

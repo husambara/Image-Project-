@@ -59,7 +59,7 @@ python -m tools.run_experiments --phase evaluation
 python -m tools.build_report
 ```
 
-The controlled experiment unit is a distinct source group. Resize the clean reference proportionally to max 512 pixels BEFORE generating experimental variants. Full-size original image files are unchanged. Metrics use the matched working-resolution reference and data_range=255. Runtime is median of three processing calls, excluding file I/O and plots. FFT cutoff ratio is relative to the smaller image dimension. Before/after histograms and spectra use common scales. Follow the fixed held-out split; avoid selecting settings from these results. The configuration stores the manifest hash and evaluation stores its configuration hash.
+The controlled experiment unit is a distinct source group. Resize the clean reference proportionally to max 512 pixels BEFORE generating experimental variants. Full-size original image files are unchanged. Metrics use the matched working-resolution reference and data_range=255. Runtime is median of three processing calls, excluding file I/O and plots. FFT cutoff ratio is relative to the smaller image dimension. Before/after histograms and spectra use common scales. Follow the fixed held-out split; avoid selecting settings from these results. The configuration stores a line-ending-normalized manifest hash and evaluation stores its configuration hash. The CSVs, frozen configuration, representative comparison charts, and report are checked in. Regenerate all per-image pairs, intermediate images and raw FFT arrays with the commands above.
 
 The original generator produces four degradation types on full-size development references. The experiment runner creates reproducible matched working-resolution reference pairs; it also adds controlled low contrast specifically to support experiment 1, without counting any derived images as extra sources.
 
@@ -72,7 +72,7 @@ The original generator produces four degradation types on full-size development 
 - tools/verify_algorithms.py and tools/verify_image_analysis.py: unit tests
 - data/source_manifest.csv: fixed source group split and clean-reference flags
 - data/domain_audit.csv: visual domain classification (not provenance)
-- outputs/experiments/: raw result CSVs, pair manifests, plots, config, spectra, and examples
+- outputs/experiments/: result CSVs, pair manifests, plots, and frozen config; regenerate complete per-image outputs and raw spectra locally
 - report/Technical_Report.pdf: eight-page draft made from actual experiment outputs
 - EXPERIMENT_LOG.md: procedure, results, limitations, and review checklist
 - CONTRIBUTION_STATEMENT.md: student-completed contribution and AI disclosure
