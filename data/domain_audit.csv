@@ -27,3 +27,5 @@ G25,document,Printed document with shadow
 G26,document,Receipt with shadow
 G27,document,Printed notice with shadow
 G28,document,Printed notice with shadow
+G29,document,Historical printed page (source-binarized); Mannheim University Library OCR sample; repository CC0-1.0
+G30,document,Photograph of handwritten mathematical text with uneven brightness; scikit-image text sample; public domain

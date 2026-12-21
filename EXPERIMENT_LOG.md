@@ -10,7 +10,7 @@
 - Original remote: https://github.com/husambara/Image-Project-/commits/main/
 - 30 source image blobs were copied and checked against the GitHub blob SHA; the source manifest lists 28 distinct source groups, with 18 development and 10 test. Provenance is not recorded.
 
-## Continuation
+## Initial continuation (before the two-image addition)
 
 1. Preserved source image bytes and the fixed split. Added data/domain_audit.csv from visual review. No source group added yet.
 2. Added manual CDF histogram equalization, NumPy convolution with replicate padding, median and Gaussian filters. Compared with OpenCV on matched inputs, parameters and float precision.
@@ -28,8 +28,15 @@ Run from root using the README. Actual numerical tables and output settings are 
 
 ## Remaining before final submission
 
-- [ ] Supply two additional distinct source images (prefer clean documents), record all actual sources/permissions, and resolve provenance of suspected degraded examples.
-- [ ] Confirm dataset audit and contribution statement. Do not use the existing test outcomes for further tuning. If additional development sources change the frozen configuration, retain this original evaluation as an initial run and obtain untouched evaluation sources for a newly finalized evaluation.
+- [x] Added two distinct document sources to development, G29/G30; recorded source URLs/licenses.
+- [ ] Record the actual sources/permissions of the original 30 files and verify source grouping.
+- [ ] Confirm dataset audit and contribution statement. Do not use existing test outcomes for further tuning. The expanded development comparison kept the original frozen order/settings; the repeated fixed test is not a new blind evaluation.
 - [ ] Run GUI on target desktop, test opening an unseen image, changing parameters, saving outputs and displaying spectra.
 - [ ] Fill names/IDs/contributions; verify every reported result; disclose AI assistance.
 - The continuation is intended as a non-destructive commit on top of the original teammate baseline.
+
+## Dataset-completion rerun — 21 December 2026
+
+Added G29, a clean historical document scan (source-binarized), and G30, a real handwritten-text photograph without a clean reference. Source URLs and licenses are detailed in DATASET_AUDIT.md. Original 30 files and all test groups retained unchanged. The expanded development set has 20 distinct groups and four clean references (20 controlled pairs); G30 participates in the unreferenced intensity analysis. No experimental parameters were adjusted using test scores. The earlier run is retained in Git history; the repeated evaluation on the same test set is a reproducibility check, not a newly blinded test.
+
+Validation: 15 unit tests passed; 92 matched reference comparisons passed. Development order B (mean SSIM 0.60655; mean PSNR 13.73318 dB) tied C and remained selected; baseline SSIM 0.68301 exceeds both. Original B stages and held-out paired scores are unchanged (apart from timings). Full-size generation now produces 16 variants (four clean development references x four types). The report is updated to nine pages and includes both new sources.

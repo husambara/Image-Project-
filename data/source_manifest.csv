@@ -29,3 +29,5 @@ G25,data/source_images/Uneven_Illumination_Shadow_1.png,test,uneven_illumination
 G26,data/source_images/Uneven_Illumination_Shadow_2.png,development,uneven_illumination,false,user_supplied_unrecorded
 G27,data/source_images/Uneven_Illumination_Shadow_3.png,development,uneven_illumination,false,user_supplied_unrecorded
 G28,data/source_images/Uneven_Illumination_Shadow_4.png,development,uneven_illumination,false,user_supplied_unrecorded
+G29,data/source_images/document_historical_scan.png,development,clean_reference,true,https://github.com/kba/ocr-fileformat-samples/blob/master/samples/image/433934212_0017.bin.png
+G30,data/source_images/document_handwritten_text.png,development,low_contrast,false,https://en.wikipedia.org/wiki/File:Corner.png
