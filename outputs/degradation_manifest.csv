@@ -1,13 +1,17 @@
 source_group,source_file,split,degradation,seed,parameters,output_file
+G21,data/source_images/normal5.jpg,development,gaussian_noise,4038108507,"{""sigma"": 20.0}",outputs/degradations/development/G21/gaussian_noise.png
 G21,data/source_images/normal5.jpg,development,salt_and_pepper,3427186322,"{""fraction"": 0.05, ""salt_fraction"": 0.5}",outputs/degradations/development/G21/salt_and_pepper.png
 G21,data/source_images/normal5.jpg,development,uneven_illumination,1940432142,"{""direction"": ""left_to_right"", ""max_factor"": 1.0, ""min_factor"": 0.6}",outputs/degradations/development/G21/uneven_illumination.png
 G21,data/source_images/normal5.jpg,development,blur,3023934895,"{""gaussian_radius_pixels"": 2.0}",outputs/degradations/development/G21/blur.png
+G22,data/source_images/normal7.jpg,development,gaussian_noise,3027392343,"{""sigma"": 20.0}",outputs/degradations/development/G22/gaussian_noise.png
 G22,data/source_images/normal7.jpg,development,salt_and_pepper,535800760,"{""fraction"": 0.05, ""salt_fraction"": 0.5}",outputs/degradations/development/G22/salt_and_pepper.png
 G22,data/source_images/normal7.jpg,development,uneven_illumination,49490453,"{""direction"": ""left_to_right"", ""max_factor"": 1.0, ""min_factor"": 0.6}",outputs/degradations/development/G22/uneven_illumination.png
 G22,data/source_images/normal7.jpg,development,blur,317971107,"{""gaussian_radius_pixels"": 2.0}",outputs/degradations/development/G22/blur.png
+G23,data/source_images/normal_camera_man.webp,development,gaussian_noise,1883380630,"{""sigma"": 20.0}",outputs/degradations/development/G23/gaussian_noise.png
 G23,data/source_images/normal_camera_man.webp,development,salt_and_pepper,1585573643,"{""fraction"": 0.05, ""salt_fraction"": 0.5}",outputs/degradations/development/G23/salt_and_pepper.png
 G23,data/source_images/normal_camera_man.webp,development,uneven_illumination,823621912,"{""direction"": ""left_to_right"", ""max_factor"": 1.0, ""min_factor"": 0.6}",outputs/degradations/development/G23/uneven_illumination.png
 G23,data/source_images/normal_camera_man.webp,development,blur,1226130999,"{""gaussian_radius_pixels"": 2.0}",outputs/degradations/development/G23/blur.png
-G21,data/source_images/normal5.jpg,development,gaussian_noise,4038108507,"{""sigma"": 20.0}",outputs/degradations/development/G21/gaussian_noise.png
-G22,data/source_images/normal7.jpg,development,gaussian_noise,3027392343,"{""sigma"": 20.0}",outputs/degradations/development/G22/gaussian_noise.png
-G23,data/source_images/normal_camera_man.webp,development,gaussian_noise,1883380630,"{""sigma"": 20.0}",outputs/degradations/development/G23/gaussian_noise.png
+G29,data/source_images/document_historical_scan.png,development,gaussian_noise,2208297193,"{""sigma"": 20.0}",outputs/degradations/development/G29/gaussian_noise.png
+G29,data/source_images/document_historical_scan.png,development,salt_and_pepper,2512546298,"{""fraction"": 0.05, ""salt_fraction"": 0.5}",outputs/degradations/development/G29/salt_and_pepper.png
+G29,data/source_images/document_historical_scan.png,development,uneven_illumination,2986947459,"{""direction"": ""left_to_right"", ""max_factor"": 1.0, ""min_factor"": 0.6}",outputs/degradations/development/G29/uneven_illumination.png
+G29,data/source_images/document_historical_scan.png,development,blur,4217781691,"{""gaussian_radius_pixels"": 2.0}",outputs/degradations/development/G29/blur.png
