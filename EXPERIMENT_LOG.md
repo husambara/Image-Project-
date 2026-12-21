@@ -32,7 +32,8 @@ Run from root using the README. Actual numerical tables and output settings are 
 - [ ] Record the actual sources/permissions of the original 30 files and verify source grouping.
 - [ ] Confirm dataset audit and contribution statement. Do not use existing test outcomes for further tuning. The expanded development comparison kept the original frozen order/settings; the repeated fixed test is not a new blind evaluation.
 - [ ] Run GUI on target desktop, test opening an unseen image, changing parameters, saving outputs and displaying spectra.
-- [ ] Fill names/IDs/contributions; verify every reported result; disclose AI assistance.
+- [x] Record student names, university IDs, assigned contributions, and AI assistance in CONTRIBUTION_STATEMENT.md and the report.
+- [ ] Both students must review the contribution statement, verify every reported result, and prepare for individual defense.
 - The continuation is intended as a non-destructive commit on top of the original teammate baseline.
 
 ## Dataset-completion rerun — 21 December 2026

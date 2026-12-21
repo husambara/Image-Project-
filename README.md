@@ -12,7 +12,7 @@ Classical grayscale enhancement with independent NumPy algorithms, OpenCV numeri
 - Existing held-out groups remain unchanged. Four clean development references generate 20 controlled variants; four clean test references generate five variants each. Six supplied unreferenced test cases have qualitative results, not invented PSNR/SSIM.
 - The B sequence was frozen from development before testing; the expanded development comparison retained the same order and settings. The original test set was previously evaluated, so the updated evaluation repeats the fixed test for reproducibility rather than claiming new blind results. Its mean held-out scores are worse than the degraded baseline overall; it helps some noisy and dim cases but does not restore lost/clipped details. Do not treat visual improvement as guaranteed. Individual methods remain available for appropriate degradations.
 - Tkinter code imports and processing/save routines have been exercised through the shared CLI. A live window requires a desktop; test the GUI on Windows before submission.
-- Draft report and contribution statement must be reviewed by both students. AI assistance must be disclosed.
+- The report and contribution statement include both students’ names, IDs, assigned contributions and AI assistance disclosure; both students must review them before submission.
 
 ## تشغيل تحليل الصور
 
@@ -75,5 +75,5 @@ The original generator produces four degradation types on full-size development 
 - outputs/experiments/: result CSVs, pair manifests, plots, and frozen config; regenerate complete per-image outputs and raw spectra locally
 - report/Technical_Report.pdf: nine-page draft made from actual experiment outputs
 - EXPERIMENT_LOG.md: procedure, results, limitations, and review checklist
-- CONTRIBUTION_STATEMENT.md: student-completed contribution and AI disclosure
+- CONTRIBUTION_STATEMENT.md: recorded student contributions and AI disclosure
 Original teammate work is preserved in the Git commit history. Experiments and generated intermediate files can be reproduced locally using the commands above.
