@@ -1,0 +1,28 @@
+{
+  "selected_order": "B",
+  "stages": [
+    {
+      "method": "gamma",
+      "gamma": 0.5
+    },
+    {
+      "method": "median",
+      "size": 3
+    },
+    {
+      "method": "gaussian",
+      "size": 3,
+      "sigma": 0.8
+    }
+  ],
+  "selection": "Highest mean development SSIM among A/B/C, then PSNR. No test scores used.",
+  "development_result": {
+    "method": "B",
+    "n": 15,
+    "mean_psnr_db": 13.769739769168531,
+    "mean_ssim": 0.6052948791884294,
+    "median_runtime_ms": 13.649537999754102
+  },
+  "max_experiment_side": 512,
+  "source_manifest_sha256": "7c1c85b7e73de0d8b42d827c1f39a7147a0fe69739e9abcb9e21774caa52bf51"
+}
