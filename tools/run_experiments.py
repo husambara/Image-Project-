@@ -34,6 +34,12 @@ SIGMAS = {3: 0.8, 5: 1.2, 7: 1.6}
 CUTOFFS = (0.05, 0.10, 0.20)
 
 
+def manifest_hash(path):
+    # Ignore checkout line endings and trailing blank lines, not changes to rows.
+    text = Path(path).read_text(encoding="utf-8").rstrip("\n") + "\n"
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
 def manifest(split):
     with (ROOT / "data/source_manifest.csv").open(newline="", encoding="utf-8") as f:
         return [r for r in csv.DictReader(f) if r["split"] == split]
@@ -299,7 +305,7 @@ def development():
     frozen={"selected_order":best["method"],"stages":configs[best["method"]],
             "selection":"Highest mean development SSIM among A/B/C, then PSNR. No test scores used.",
             "development_result":best,"max_experiment_side":MAX_SIDE,
-            "source_manifest_sha256":hashlib.sha256((ROOT/"data/source_manifest.csv").read_bytes()).hexdigest()}
+            "source_manifest_sha256":manifest_hash(ROOT/"data/source_manifest.csv")}
     CONFIG.write_text(json.dumps(frozen,indent=2),encoding="utf-8")
     print("Frozen:",best,flush=True)
 
@@ -308,7 +314,7 @@ def evaluate():
     if not CONFIG.exists():
         raise ValueError("Freeze the development pipeline first.")
     config=json.loads(CONFIG.read_text())
-    digest=hashlib.sha256((ROOT/"data/source_manifest.csv").read_bytes()).hexdigest()
+    digest=manifest_hash(ROOT/"data/source_manifest.csv")
     if digest != config["source_manifest_sha256"]:
         raise ValueError("Manifest changed since freezing. Use a new documented development run.")
     config_hash=hashlib.sha256(CONFIG.read_bytes()).hexdigest()
