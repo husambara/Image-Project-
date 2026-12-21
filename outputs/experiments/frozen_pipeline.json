@@ -18,11 +18,11 @@
   "selection": "Highest mean development SSIM among A/B/C, then PSNR. No test scores used.",
   "development_result": {
     "method": "B",
-    "n": 15,
-    "mean_psnr_db": 13.769739769168531,
-    "mean_ssim": 0.6052948791884294,
-    "median_runtime_ms": 13.649537999754102
+    "n": 20,
+    "mean_psnr_db": 13.733180767230056,
+    "mean_ssim": 0.6065548182399652,
+    "median_runtime_ms": 13.833555500013972
   },
   "max_experiment_side": 512,
-  "source_manifest_sha256": "5881163dd8052aa922a48140b1c6455be92188da6d2bf9aaf1ae9f7038b4d1f7"
+  "source_manifest_sha256": "c60fa4a6b12945ac6a62cf0c4b5fa4ac96e6b352db8dbc747dd486d2aebbe4ba"
 }
