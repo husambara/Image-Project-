@@ -1,4 +1,4 @@
-"""Build the eight-page technical report from saved experimental evidence."""
+"""Build the nine-page technical report from saved experimental evidence."""
 import csv
 import json
 from pathlib import Path
@@ -71,8 +71,8 @@ def start(section,title,subtitle):
 def end():
     c.setStrokeColor(colors.HexColor("#C8D4DA"));c.line(M,32,W-M,32)
     c.setFont("Helvetica",8.5);c.setFillColor(muted)
-    c.drawString(M,19,"Technical report | Actual supplied subset | Draft pending data provenance and student review")
-    c.drawRightString(W-M,19,f"{page}/8")
+    c.drawString(M,19,"Technical report | Actual project dataset | Draft pending data provenance and student review")
+    c.drawRightString(W-M,19,f"{page}/9")
     c.showPage()
 
 
@@ -143,7 +143,7 @@ for split in ("development","test"):
     subset=[r for r in source if r["split"]==split]
     splits.append([split.title(),len(subset),len({r["source_group"] for r in subset}),sum(r["clean_reference"]=="true" for r in subset)])
 table(["Split","Source files","Distinct groups","Clean references"],splits,[152,120,135,125])
-text("<b>Important limitation:</b> the original audit identified two duplicate-source pairs (G04 and G23). There are 30 files but only 28 distinct source groups; at least two additional distinct originals and documented provenance are still needed. Visual labels do not establish real versus synthetic acquisition. The existing test split remains fixed.")
+text("<b>Important limitation:</b> Two duplicate-source pairs (G04 and G23) are grouped rather than counted twice. Two licensed document sources bring the dataset to 32 files and 30 distinct source groups. Original supplied files remain unchanged; their provenance still needs confirmation. The existing ten-group test split remains fixed.")
 heading("Controlled degradation design")
 table(["Degradation","Fixed parameter"],[["Gaussian noise","Add zero-mean noise; sigma = 20"],["Salt-and-pepper","5% selection probability; 50% salt"],["Uneven illumination","Left-to-right factor 0.60 to 1.00"],["Gaussian blur","Pillow radius = 2 pixels"],["Low contrast (experiment 1)","0.45 x intensity + 70, rounded"]],[210,322])
 text("Seed = SHA-256-derived value from base seed 20261210, source group and degradation name. Pair records include source, seed, parameters, split and dimensions. Experiments resize the reference proportionally to a maximum side of 512 px before generating a degraded pair; original full-resolution files are preserved.")
@@ -167,7 +167,7 @@ table(["Operation","Method / invariant"],[
 text(f"<b>Verification:</b> 15 unit tests passed. All {len(refchecks)} matched development-reference comparisons passed, including manual equalization and convolution versus OpenCV. Largest reported absolute error: {max(float(r['max_abs_error']) for r in refchecks):.2e}. The CLI and GUI use these same functions.")
 end()
 
-start("03 / Experiment 1","Intensity and histogram processing","Controlled low contrast and uneven illumination: three distinct development reference groups per condition.")
+start("03 / Experiment 1","Intensity and histogram processing","Controlled low contrast and uneven illumination: four distinct development reference groups per condition.")
 data=[]
 for kind in ("low_contrast","uneven_illumination"):
     for method in ("baseline","gamma_0.5","gamma_1.0","gamma_2.0","contrast","equalize"):
@@ -179,7 +179,7 @@ picture(OUT/"example_intensity_low_contrast.png",148,
 text("Contrast stretch nearly reverses the chosen affine low-contrast distortion. For uneven illumination, the best average method is also contrast stretch in this small subset; it cannot spatially eliminate shadows. Gamma 0.5 may over-brighten and exaggerate noise; equalization may harm an already broad histogram. The result is degradation dependent.")
 end()
 
-start("04 / Experiment 2","Spatial filtering & edge retention","Mean, median and Gaussian smoothing under two noise types. Three clean development groups per parameter.")
+start("04 / Experiment 2","Spatial filtering & edge retention","Mean, median and Gaussian smoothing under two noise types. Four clean development groups per parameter.")
 data=[]
 for method in ("mean","median","gaussian"):
     for n in (3,5,7):
@@ -188,7 +188,7 @@ for method in ("mean","median","gaussian"):
         data.append([method.title(),f"{n}x{n}",f(a1["mean_psnr_db"],2),f(a1["mean_ssim"]),f(a2["mean_psnr_db"],2),f(a2["mean_ssim"])])
 table(["Filter","Kernel","Gaussian PSNR","Gaussian SSIM","S&P PSNR","S&P SSIM"],data,[96,62,94,94,93,93],8.9)
 picture(OUT/"example_filters_salt_and_pepper.png",193,"G21 comparison: clean, degraded, 3x3 spatial outputs, and ideal low-pass outputs.")
-text("Median 3x3 is best for salt-and-pepper noise (mean SSIM 0.869). Gaussian 5x5, sigma 1.2, has the highest Gaussian-noise SSIM (0.728). Enlarging the median kernel loses detail; Gaussian size and sigma were varied together (0.8, 1.2, 1.6). Mean convolution uses equal weights, median chooses the rank, Gaussian emphasizes the center.")
+text("Median 3x3 is best for salt-and-pepper noise (mean SSIM 0.853). Gaussian 3x3, sigma 0.8, has the highest Gaussian-noise SSIM (0.721). Enlarging the median kernel loses detail; Gaussian size and sigma were varied together (0.8, 1.2, 1.6). Mean convolution uses equal weights, median chooses the rank, Gaussian emphasizes the center.")
 end()
 
 start("05 / Experiment 3","Spatial vs. frequency domain","Ideal circular LPF cutoff ratio = radius / min(height, width). High-pass uses the complementary mask.")
@@ -204,13 +204,13 @@ text("Ideal low-pass at 0.05 removes more detail; 0.20 retains more information 
 end()
 
 start("06 / Experiment 4","Order selection & frozen pipeline","All three candidate orders contain the same operations and settings; only ordering changes.")
-text("Fixed parameters: median 3x3; Gaussian 3x3, sigma 0.8; gamma 0.5. Each order was applied to 15 controlled development pairs (3 sources x 5 degradation types). No held-out scores were used to select the sequence.")
+text("Fixed parameters: median 3x3; Gaussian 3x3, sigma 0.8; gamma 0.5. Each order was applied to 20 controlled development pairs (4 sources x 5 degradation types). No held-out scores were used to select the sequence.")
 labels={"A":"Median > Gaussian > Gamma","B":"Gamma > Median > Gaussian","C":"Median > Gamma > Gaussian","baseline":"No processing"}
 table(["Order","Sequence","PSNR (dB)","SSIM","Median ms"],[
     [r["method"],labels[r["method"]],f(r["mean_psnr_db"],2),f(r["mean_ssim"]),f(r["median_runtime_ms"],2)] for r in orders],
     [61,218,87,83,83])
 heading(f"Selected fixed pipeline: {cfg['selected_order']}")
-text("Gamma 0.5 > Median 3x3 > Gaussian 3x3 (sigma 0.8). B and C tie exactly because a nondecreasing intensity mapping commutes with the median rank on these inputs; B wins the stable tie ordering. This is the highest SSIM among the three planned sequences, but <b>the identity baseline scores higher overall</b>. The sequence is therefore a trade-off, not proof of universal improvement.")
+text("Gamma 0.5 > Median 3x3 > Gaussian 3x3 (sigma 0.8). B and C tie exactly because a nondecreasing intensity mapping commutes with the median rank on these inputs; B wins the stable tie ordering. This is the highest SSIM among the three planned sequences, but <b>the identity baseline scores higher overall</b>. The expanded development set independently retained the original settings and order. The sequence is a trade-off, not proof of universal improvement.")
 picture(OUT/"example_orders.png",212,"G21 reference/degraded uneven illumination and the outputs from orders A, B and C.")
 text("The complete frozen configuration (including source manifest hash) is saved in outputs/experiments/frozen_pipeline.json. Test execution recorded its SHA-256. All individual filters remain selectable so a suitable operation can be chosen for known degradations; do not retune the frozen result on held-out images.")
 end()
@@ -227,7 +227,7 @@ picture(OUT/"evaluation/G17/salt_and_pepper/comparison.png",124,"Held-out G17: r
 wins=sum(float(r["output_ssim"])>float(r["input_ssim"]) for r in tests)
 text(f"The pipeline increases SSIM in {wins}/{len(tests)} paired cases. Average Gaussian-noise and salt-and-pepper SSIM improve, but the global gamma and smoothing lower average SSIM and PSNR overall. Blur and low contrast degrade further; no motion deconvolution was implemented. PSNR emphasizes pixel fidelity while SSIM emphasizes structure, luminance and contrast.")
 heading("Timing and validity")
-text("PSNR and SSIM use data_range=255 and the exact matched working-resolution clean reference. Individual processing runtime is the median of three runs; the table gives the mean of those per-case medians. All 10 held-out groups are included, but 20 paired variants are not 20 independent source images. The development subset is small and generalizes imperfectly.")
+text("PSNR and SSIM use data_range=255 and the exact matched working-resolution clean reference. Individual processing runtime is the median of three runs; the table gives the mean of those per-case medians. All 10 held-out groups are included, but 20 paired variants are not 20 independent source images. The small development subset generalizes imperfectly. This repeats the previous fixed test after expanding development; it is not newly blind, and no test scores informed settings.")
 end()
 
 start("08 / Findings & reproducibility","Qualitative failures and next steps","Six supplied held-out examples without a clean reference. No fabricated reference-based metric.")
@@ -238,8 +238,22 @@ twopictures(OUT/"evaluation/G01/unreferenced/comparison.png",OUT/"evaluation/G25
             "G01: useful partial brightening. G25: shadow persists and letters soften despite brightening.")
 text("<b>Conclusion:</b> verified classical algorithms and comparative evidence are reproducible; the fixed enhancement order is not robust to all conditions. A selectively chosen denoiser or contrast operation is preferable for particular degradations. Do not select new settings from the held-out set.")
 heading("Reproduction and submission checklist")
-text("Run <font name='Courier'>python -m unittest tools.verify_image_analysis tools.verify_algorithms</font>, then <font name='Courier'>python -m tools.run_experiments</font>; use <font name='Courier'>python app.py</font> for Tkinter or the documented CLI. The dataset, CSVs, original GitHub history, frozen configuration and output images support verification. Before submission: add two distinct sources, document all provenance, test the graphical window on the target laptop, confirm contributions, and push reviewed changes without replacing original Git history.",small)
-text("<b>AI disclosure:</b> ChatGPT assisted with code review, missing algorithms, tests, experiments, GUI, documentation and report drafting. Students must verify and defend implementation and complete individual contributions. Sources: supplied semester project brief and repository commit ec95e9b (github.com/husambara/Image-Project-); exact numerical evidence: outputs/experiments/*.csv.",small)
+text("Run <font name='Courier'>python -m unittest tools.verify_image_analysis tools.verify_algorithms</font>, then <font name='Courier'>python -m tools.run_experiments</font>; use <font name='Courier'>python app.py</font> for Tkinter or the documented CLI. The dataset, CSVs, original GitHub history, frozen configuration and output images support verification. Before submission: confirm the original supplied image provenance, test the graphical window on the target laptop, and confirm names, IDs and individual contributions. Two new source images and their license details are included.",small)
+text("<b>AI disclosure:</b> ChatGPT assisted with code review, missing algorithms, tests, experiments, GUI, documentation, source-image selection and report drafting. Students must verify and defend implementation and complete individual contributions. Sources: supplied semester project brief and repository commit ec95e9b (github.com/husambara/Image-Project-); exact numerical evidence: outputs/experiments/*.csv.",small)
+end()
+
+start("09 / Added document sources","Completing the image dataset","Two independent source images added to development only; neither is a generated degradation.")
+heading("G29 | Clean printed reference")
+doc=ROOT/"data/source_images/document_historical_scan.png"
+pair=OUT/"pairs/development/G29"
+twopictures(doc,pair/"gaussian_noise.png",215,
+    "Left: source-binarized historical page (1640 x 2856). Right: Gaussian-noise working-resolution variant, generated with sigma 20.")
+text("Origin: Mannheim University Library digitized page, distributed by kba/ocr-fileformat-samples under the repository CC0-1.0 license. The original file bytes are preserved. Full source and metadata links: DATASET_AUDIT.md.",small)
+heading("G30 | Unreferenced handwritten text")
+picture(ROOT/"data/source_images/document_handwritten_text.png",125,
+        "Original public-domain text photograph, 448 x 172. Perspective and uneven lighting remain in the source.")
+text("Origin: scikit-image data.text(), original Wikipedia Corner.png, public domain as documented by scikit-image. No clean counterpart; only visual or non-reference statistics are reported. Source PNG is unchanged.",small)
+text("These two additions meet the distinct-source count without changing the original test groups. Low-light images and other general scenes remain in the dataset. Provenance of the original supplied files must still be confirmed.",small)
 end()
 c.save()
 print(DEST)
