@@ -26,3 +26,16 @@ def pixel_neighborhood(image: np.ndarray, row: int, column: int) -> dict:
         "neighbors_8": entries([(dr, dc) for dr in (-1, 0, 1) for dc in (-1, 0, 1)
                                 if (dr, dc) != (0, 0)]),
     }
+
+
+
+def intensity_adjacency(image: np.ndarray, row: int, column: int, values) -> dict:
+    """4-/8-adjacency with membership in a chosen intensity set V."""
+    v = set(int(x) for x in values)
+    neighborhood = pixel_neighborhood(image, row, column)
+    belongs = neighborhood["center"]["value"] in v
+    return {
+        "allowed_intensities": sorted(v),
+        "adjacent_4": [p for p in neighborhood["neighbors_4"] if belongs and p["value"] in v],
+        "adjacent_8": [p for p in neighborhood["neighbors_8"] if belongs and p["value"] in v],
+    }
