@@ -15,6 +15,7 @@ from PIL import Image
 from tools.algorithms.contrast_stretch import contrast_stretch
 from tools.algorithms.gamma_transform import gamma_transform
 from tools.algorithms.histogram import histogram
+from tools.algorithms.histogram_equalization import histogram_equalization
 from tools.algorithms.intensity_range import intensity_range
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -64,6 +65,8 @@ def process(path, method, gammas):
                           for g in gammas)
     if method in ("all", "contrast"):
         operations.append(("contrast_stretch", "Contrast stretching", contrast_stretch(original)))
+    if method in ("all", "equalize"):
+        operations.append(("histogram_equalization", "Histogram equalization", histogram_equalization(original)))
     for name, label, result in operations:
         folder = base / name
         folder.mkdir(parents=True, exist_ok=True)
@@ -83,11 +86,11 @@ def process(path, method, gammas):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--image", type=Path, help="One image instead of the development examples.")
-    parser.add_argument("--method", choices=("all", "gamma", "contrast"), default="all")
+    parser.add_argument("--method", choices=("all", "gamma", "contrast", "equalize"), default="all")
     parser.add_argument("--gamma", type=float, nargs="+", help="One or more positive gamma values.")
     args = parser.parse_args()
     gammas = tuple(dict.fromkeys(args.gamma or DEFAULT_GAMMAS))
-    if args.gamma and args.method == "contrast":
+    if args.gamma and args.method not in ("all", "gamma"):
         parser.error("--gamma applies to gamma transformation only.")
     if any(not math.isfinite(g) or g <= 0 for g in gammas):
         parser.error("--gamma values must be finite and greater than zero.")
@@ -112,3 +115,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

@@ -14,7 +14,7 @@ from PIL import Image
 
 from tools.algorithms.histogram import histogram
 from tools.algorithms.intensity_range import intensity_range
-from tools.algorithms.pixel_neighborhood import pixel_neighborhood
+from tools.algorithms.pixel_neighborhood import pixel_neighborhood, intensity_adjacency
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -31,13 +31,15 @@ def analyze(path: Path, output: Path, row=None, column=None):
     c = gray.shape[1] // 2 if column is None else column
     neighborhood = pixel_neighborhood(gray, r, c)
     counts = histogram(gray)
+    center = int(gray[r, c])
+    adjacency = intensity_adjacency(gray, r, c, range(max(0, center - 15), min(255, center + 15) + 1))
     identity = hashlib.sha256(str(path.resolve()).encode()).hexdigest()[:8]
     folder = output / (path.stem + "_" + identity)
     folder.mkdir(parents=True, exist_ok=True)
     np.savetxt(folder / "histogram.csv", np.column_stack((np.arange(256), counts)),
                delimiter=",", header="intensity,count", comments="", fmt="%d")
     report = {"source": str(path.resolve()), "mode": "L", "width": gray.shape[1],
-              "height": gray.shape[0], **intensity_range(gray), **neighborhood}
+              "height": gray.shape[0], **intensity_range(gray), **neighborhood, **adjacency}
     (folder / "analysis.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
     fig, ax = plt.subplots(figsize=(8, 3))
     ax.bar(np.arange(256), counts, width=1)
@@ -79,3 +81,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
