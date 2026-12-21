@@ -1,0 +1,7 @@
+group,illumination_and_readability,detail_and_edges,artifacts_and_limitations,overall_observation
+G01,Dark room and wall signs become easier to see,Small text and fine lines remain weak,Low contrast remains and smoothing softens lettering,Useful partial improvement
+G06,Face is already severely clipped and background becomes brighter,Lost facial detail is not recovered,Highlight washout persists,Failure
+G11,Landscape becomes brighter but less distinct,Road and terrain details become softer,Low contrast worsens,Failure
+G13,Scene brightens,Motion-smear remains and fine detail softens,No motion deconvolution was attempted,Failure
+G15,Train appears brighter,Lines become noticeably softer,Existing motion blur persists,Failure
+G25,Shadow becomes lighter but remains visible,Printed letters soften and small text is harder to read,Global gamma cannot fully correct local shadows,Mixed to worse for legibility

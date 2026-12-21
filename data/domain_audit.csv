@@ -1,0 +1,29 @@
+source_group,domain_from_visual_inspection,remarks
+G01,low_light_scene,Dark room
+G02,low_light_scene,Dark room
+G03,general_scene,Food subject
+G04,general_scene,Portrait in two degraded forms
+G05,general_scene,Animal subject
+G06,general_scene,Overexposed portrait
+G07,general_scene,Overexposed exterior
+G08,general_scene,Bright landscape
+G09,general_scene,Low contrast landscape
+G10,general_scene,Low contrast overhead scene
+G11,general_scene,Low contrast overhead scene
+G12,general_scene,Low contrast building
+G13,general_scene,Motion-blurred exterior
+G14,general_scene,Motion-blurred car
+G15,general_scene,Motion-blurred train
+G16,general_scene,Motion-blurred runner
+G17,general_scene,Clean reference puppy
+G18,general_scene,Clean reference building
+G19,general_scene,Clean reference building
+G20,general_scene,Clean reference landscape
+G21,general_scene,Clean reference cat
+G22,general_scene,Clean reference bird
+G23,general_scene,Clean reference cameraman and degraded derivative
+G24,general_scene,Noisy portrait
+G25,document,Printed document with shadow
+G26,document,Receipt with shadow
+G27,document,Printed notice with shadow
+G28,document,Printed notice with shadow
