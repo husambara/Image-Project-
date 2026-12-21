@@ -6,11 +6,11 @@ Classical grayscale enhancement with independent NumPy algorithms, OpenCV numeri
 
 ## Current submission status
 
-**Implemented project; dataset and submission review remain.** Original teammate baseline: [ec95e9b](https://github.com/husambara/Image-Project-/commit/ec95e9b79deddee28e5ba82db1b749dc1798fb5d).
+**Implemented project; source-image count completed. Student submission review remains.** Original teammate baseline: [ec95e9b](https://github.com/husambara/Image-Project-/commit/ec95e9b79deddee28e5ba82db1b749dc1798fb5d).
 - All processing algorithms, test scripts, CLI, GUI implementation, experiments, and draft technical report are included.
-- The existing dataset has 30 files but 28 distinct source groups (18 development, 10 test), according to the original audit. Two distinct new source scenes and source provenance are still required. Clean document references are especially useful. No source provenance or student contribution has been invented. Supplied sources include documents, dim scenes, and several general scenes; classification is provisional.
-- Existing held-out groups remain unchanged. Four clean test references generate five controlled variants per reference. Six supplied unreferenced test cases have qualitative results, not invented PSNR/SSIM.
-- The B sequence was frozen from development before testing. Its mean held-out scores are worse than the degraded baseline overall; it helps some noisy and dim cases but does not restore lost/clipped details. Do not treat visual improvement as guaranteed. Individual methods remain available for appropriate degradations.
+- The dataset now has 32 image files from 30 distinct source groups (20 development, 10 test). Two documented, publicly reusable document sources were added to development: a historical print scan (clean reference) and a low-contrast handwritten text photograph (no clean reference). The 30 original supplied files are preserved; their provenance still needs confirmation. See DATASET_AUDIT.md. Source classifications are visual and provisional.
+- Existing held-out groups remain unchanged. Four clean development references generate 20 controlled variants; four clean test references generate five variants each. Six supplied unreferenced test cases have qualitative results, not invented PSNR/SSIM.
+- The B sequence was frozen from development before testing; the expanded development comparison retained the same order and settings. The original test set was previously evaluated, so the updated evaluation repeats the fixed test for reproducibility rather than claiming new blind results. Its mean held-out scores are worse than the degraded baseline overall; it helps some noisy and dim cases but does not restore lost/clipped details. Do not treat visual improvement as guaranteed. Individual methods remain available for appropriate degradations.
 - Tkinter code imports and processing/save routines have been exercised through the shared CLI. A live window requires a desktop; test the GUI on Windows before submission.
 - Draft report and contribution statement must be reviewed by both students. AI assistance must be disclosed.
 
@@ -71,9 +71,9 @@ The original generator produces four degradation types on full-size development 
 - tools/run_experiments.py: experiment and evaluation runner
 - tools/verify_algorithms.py and tools/verify_image_analysis.py: unit tests
 - data/source_manifest.csv: fixed source group split and clean-reference flags
-- data/domain_audit.csv: visual domain classification (not provenance)
+- data/domain_audit.csv: visual domain classification and new-source notes
 - outputs/experiments/: result CSVs, pair manifests, plots, and frozen config; regenerate complete per-image outputs and raw spectra locally
-- report/Technical_Report.pdf: eight-page draft made from actual experiment outputs
+- report/Technical_Report.pdf: nine-page draft made from actual experiment outputs
 - EXPERIMENT_LOG.md: procedure, results, limitations, and review checklist
 - CONTRIBUTION_STATEMENT.md: student-completed contribution and AI disclosure
 Original teammate work is preserved in the Git commit history. Experiments and generated intermediate files can be reproduced locally using the commands above.
