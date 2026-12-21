@@ -27,7 +27,7 @@ body=ParagraphStyle("body",fontName="Helvetica",fontSize=10.6,leading=15,textCol
 small=ParagraphStyle("small",fontName="Helvetica",fontSize=9.2,leading=13,textColor=muted)
 c=canvas.Canvas(str(DEST),pagesize=(W,H))
 c.setTitle("Robust Image Enhancement and Restoration System")
-c.setAuthor("Digital Image Processing project team (student names to be confirmed)")
+c.setAuthor("Ahmad Omar Nasrat Yaish; Husam Abdalnaser Bara")
 page=0
 y=0
 
@@ -136,6 +136,7 @@ source=list(csv.DictReader((ROOT/"data/source_manifest.csv").open(encoding="utf-
 
 start("01 / Engineering objective","Image enhancement & restoration",
       "Semester project technical report | Classical image processing | Python 3.12")
+text("<b>Ahmad Omar Nasrat Yaish</b> | University ID: 12325699<br/><b>Husam Abdalnaser Bara</b> | University ID: 12323526",body,10)
 text("<b>Objective.</b> Improve degraded grayscale images under varying noise and illumination, and measure where the processing helps or harms the image. The system targets documents and low-light scenes and includes other supplied subjects as comparison examples.")
 heading("Dataset and fixed split")
 splits=[]
@@ -147,7 +148,7 @@ text("<b>Important limitation:</b> Two duplicate-source pairs (G04 and G23) are 
 heading("Controlled degradation design")
 table(["Degradation","Fixed parameter"],[["Gaussian noise","Add zero-mean noise; sigma = 20"],["Salt-and-pepper","5% selection probability; 50% salt"],["Uneven illumination","Left-to-right factor 0.60 to 1.00"],["Gaussian blur","Pillow radius = 2 pixels"],["Low contrast (experiment 1)","0.45 x intensity + 70, rounded"]],[210,322])
 text("Seed = SHA-256-derived value from base seed 20261210, source group and degradation name. Pair records include source, seed, parameters, split and dimensions. Experiments resize the reference proportionally to a maximum side of 512 px before generating a degraded pair; original full-resolution files are preserved.")
-text("<b>Authors:</b> two students, names and IDs to be confirmed in contribution statement. AI assistance is disclosed on page 8.",small)
+text("Individual contributions and AI assistance are documented in CONTRIBUTION_STATEMENT.md and on page 8.",small)
 end()
 
 start("02 / Engineering method","Analysis and independent algorithms","Representative image: Dark2.png, a supplied low-light development scene.")
@@ -238,8 +239,8 @@ twopictures(OUT/"evaluation/G01/unreferenced/comparison.png",OUT/"evaluation/G25
             "G01: useful partial brightening. G25: shadow persists and letters soften despite brightening.")
 text("<b>Conclusion:</b> verified classical algorithms and comparative evidence are reproducible; the fixed enhancement order is not robust to all conditions. A selectively chosen denoiser or contrast operation is preferable for particular degradations. Do not select new settings from the held-out set.")
 heading("Reproduction and submission checklist")
-text("Run <font name='Courier'>python -m unittest tools.verify_image_analysis tools.verify_algorithms</font>, then <font name='Courier'>python -m tools.run_experiments</font>; use <font name='Courier'>python app.py</font> for Tkinter or the documented CLI. The dataset, CSVs, original GitHub history, frozen configuration and output images support verification. Before submission: confirm the original supplied image provenance, test the graphical window on the target laptop, and confirm names, IDs and individual contributions. Two new source images and their license details are included.",small)
-text("<b>AI disclosure:</b> ChatGPT assisted with code review, missing algorithms, tests, experiments, GUI, documentation, source-image selection and report drafting. Students must verify and defend implementation and complete individual contributions. Sources: supplied semester project brief and repository commit ec95e9b (github.com/husambara/Image-Project-); exact numerical evidence: outputs/experiments/*.csv.",small)
+text("Run <font name='Courier'>python -m unittest tools.verify_image_analysis tools.verify_algorithms</font>, then <font name='Courier'>python -m tools.run_experiments</font>; use <font name='Courier'>python app.py</font> for Tkinter or the documented CLI. The dataset, CSVs, original GitHub history, frozen configuration and output images support verification. Before submission: confirm the original supplied image provenance, test the graphical window on the target laptop, and review the recorded individual contributions. Two new source images and their license details are included.",small)
+text("<b>AI disclosure:</b> ChatGPT assisted with code review, missing algorithms, tests, experiments, GUI, documentation, source-image selection and report drafting. Both students used AI assistance: Husam for the initial dataset, analysis and intensity work (as reported by the team), and Ahmad for the continuation, experiments, interface and report. Both students must verify, reproduce and defend their work. See CONTRIBUTION_STATEMENT.md. Sources: supplied semester project brief and repository commit ec95e9b (github.com/husambara/Image-Project-); exact numerical evidence: outputs/experiments/*.csv.",small)
 end()
 
 start("09 / Added document sources","Completing the image dataset","Two independent source images added to development only; neither is a generated degradation.")
